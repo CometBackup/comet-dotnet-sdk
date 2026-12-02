@@ -40,6 +40,13 @@ public class DeviceConfig {
 	[JsonPropertyName("NinjaOneNodeId")]
 	public long NinjaOneNodeId { get; set; }
 
+	[JsonPropertyName("DisableLinuxSandboxing")]
+	//Default disabled. If set, Linux devices do not perform file operations inside other users' home directories as the
+	//owning user.
+	//This allows backing up and restoring root-owned content inside system-user home directories (e.g. /var/backups), but
+	//removes protection against symlinks placed by those users.
+	public bool DisableLinuxSandboxing { get; set; }
+
 	[JsonPropertyName("DeviceSecretHash")]
 	//A hash of a hardware-derived secret that the device supplies on every device-scoped API call, binding the device to
 	//its DeviceID.

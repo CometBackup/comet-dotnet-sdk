@@ -230,6 +230,11 @@ public class DestinationConfig {
 	//Unix timestamp in seconds. If zero, the Storage Vault has not yet been initialized for the first time.
 	public long RepoInitTimestamp { get; set; }
 
+	[JsonPropertyName("ConfigHash")]
+	//A hash of the Storage Vault's stored config file, recorded by the backup client. Used for verification during key
+	//rotation.
+	public string ConfigHash { get; set; } = string.Empty;
+
 	[JsonPropertyName("StorageLimitEnabled")]
 	//Storage Vault quota
 	public bool StorageLimitEnabled { get; set; }
